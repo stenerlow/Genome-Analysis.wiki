@@ -1,5 +1,5 @@
 # Project Plan Paper 5 - Oskar Stenerlöv
-In this wiki you will find information about how I plan on pursuing my project. There are different sections dealing with different parts. These include goals of the project, description of the data worked with and how and with which software I plan to use in order to fulfill my goals. You will also find preliminary time allocation for each part how I plan on organizing my work. 
+In this wiki you will find information about how I plan on pursuing my project. There are different sections dealing with different parts. These include goals of the project, description of the data worked with and how and with which software I plan to use in order to fulfill my goals. You will also find preliminary time allocation for each part, as well as how I plan on organizing my work. 
 ## Goals
 Here you will find some goals that I strive to have achieved when the project is over
 ### Course goals
@@ -21,17 +21,15 @@ The research team that generated the reads used Pacbio to generate 18.3 million 
 
 Lastly, for the transcriptome assembly and differential expression will be determined through RNA-seq data from the different parts of the plant; leaf, root, stem and aril. 
 
-# Which analyses / software
-## Basic analyses
-Genome assembly of PacBio reads.
-Correct the assembly with Illumina reads.
-Assembly quality assessment.
-Structural and functional annotation.
-Reads preprocessing: trimming + quality check (before and after)
-Transcriptome assembly.
-Differential expression analyses.
-24
-● Biological interpretation of the results
+## Different analyses to be performed
+*Genome assembly using PacBio reads
+*Correction of the assembly using Illumina reads
+*Assessing the quality of the assembly
+*Annotate the structure and functions of the genome
+*Reads preprocessing: trimming + quality check (before and after)
+*Transcriptome assembly
+*Analyse differential expression
+* Biological interpretation of the results
 # Time frame
 ## Attention to checkpoints
 ## Plan for long running times

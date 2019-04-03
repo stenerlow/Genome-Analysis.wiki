@@ -35,3 +35,7 @@ Lastly, for the transcriptome assembly and differential expression will be deter
 ## Plan for long running times
 
 # Data management plan
+
+| Header 1 | Header 2 |
+| -------- | -------- |
+| Some line | Some other line |

@@ -2,6 +2,7 @@
 ## Goals
 ## Type of sample
 ## Type of data
+Reads from single molecule Pac-bio
 
 # Which analyses / software
 # Time frame

@@ -1,5 +1,5 @@
 # Project Plan Paper 5 - Oskar Stenerlöv
-In this wiki you will find information about how I plan on pursuing my project. There are different sections dealing with different parts. These include goals of the project, description of the data worked with and how and with which software I plan to use in order to fulfill my goals. 
+In this wiki you will find information about how I plan on pursuing my project. There are different sections dealing with different parts. These include goals of the project, description of the data worked with and how and with which software I plan to use in order to fulfill my goals. You will also find preliminary time allocation for each part how I plan on organizing my work. 
 ## Goals
 ## Type of sample
 ## Type of data

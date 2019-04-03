@@ -2,7 +2,7 @@
 ## Goals
 ## Type of sample
 ## Type of data
-Reads from single molecule Pac-bio
+18.3 million long PacBio reads generated from single-molecules. 
 
 # Which analyses / software
 # Time frame

@@ -21,15 +21,15 @@ The research team that generated the reads used Pacbio to generate 18.3 million 
 
 Lastly, for the transcriptome assembly and differential expression will be determined through RNA-seq data from the different parts of the plant; leaf, root, stem and aril. 
 
-## Different analyses to be performed
-*Genome assembly using PacBio reads
-*Correction of the assembly using Illumina reads
-*Assessing the quality of the assembly
-*Annotate the structure and functions of the genome
-*Reads preprocessing: trimming + quality check (before and after)
-*Transcriptome assembly
-*Analyse differential expression
-* Biological interpretation of the results
+## Different analyses to be performed and accompanied (software)
+* Genome assembly using PacBio reads (Canu)
+* Correction of the assembly using Illumina reads (Pilon)
+* Assessing the quality of the assembly (MUMerplot, BCFtools)
+* Annotate the structure and functions of the genome (Maker2)
+* Reads preprocessing: trimming + quality check, before and after (Trimmomatic, FastQC)
+* Transcriptome assembly (Trinity)
+* Analyze differential expression (HTseq)
+* Biological interpretation of the results (Vizualization software, comparative measurements etc)
 # Time frame
 ## Attention to checkpoints
 ## Plan for long running times

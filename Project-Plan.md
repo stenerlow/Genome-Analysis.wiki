@@ -36,6 +36,13 @@ Lastly, for the transcriptome assembly and differential expression will be deter
 
 # Data management plan
 
-| Header 1 | Header 2 |
-| -------- | -------- |
-| Some line | Some other line |
+| Analysis | Software | Estimated run-time | 
+| -------- |----------| ------------------ |
+| Reads quality control | FastQC | 5 min |
+| Reads preprocessing | Trimmomatic | 10 min per file (2 cores) |
+| Genome assembly | Canu | 17 h (4 cores) |
+| Assembly correction | Pilon | 30 min (2 cores)|
+| Assembly evaluation | MUMerplot + BCFtools| Some other line |
+| Genome assembly | Canu | Some other line |
+| Genome assembly | Canu | Some other line |
+

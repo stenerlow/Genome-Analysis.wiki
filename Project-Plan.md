@@ -33,6 +33,7 @@ Lastly, for the transcriptome assembly and differential expression will be deter
 * Biological interpretation of the results (Vizualization software, comparative measurements etc)
 # Time frame
 In table 1 below is preliminary estimation of the time for each analysis and the accompaning software to perform the analysis.
+
 | Analysis | Software | Estimated run-time | 
 | -------- | -------- | ------------------ |
 | Reads quality control | FastQC | 5 min |
@@ -43,17 +44,20 @@ In table 1 below is preliminary estimation of the time for each analysis and the
 | Genome annotation | Maker2 | 12 h (4 cores), 6 h (4 cores) |
 | Alignment | BWA + Tophat | 1 h (2 cores) + 5 h (2 cores) |
 | Differential expression | Htseq | < 5 min) |
+
 Table 1 - Time estimation of each analysis
 
 ## Checkpoints
-Completion of certain analyses conclude major checkpoints in the project and is also what I will refer to when determining if I am ahead or behind schedule. I will also incorporate a header indicating when major runs should be initaited in order to maximize runtimes outside of office hours and minimize the downtime where I am waiting for a run to finish. See table 2 below. 
+Completion of certain analyses conclude major checkpoints in the project and is also what I will refer to when determining if I am ahead or behind schedule. I will also incorporate a header indicating when major runs should be initiated in order to maximize runtimes outside of office hours and minimize the downtime where I am waiting for a run to finish. See table 2 below. 
 
 | Checkpoint | Deadline | Long running time? | 
-| -------- |----------| ------------------ |
+| ---------- | -------- | ------------------ |
 | Start running genome assembly | 2019-04-12| Yes, begin at start of a week-end or afternoon |
-| Re-exam week starts | 2019-04-15| - |
-| Assembly evaluation | 2019-04-16| No |
-| Start running genome annotation | 2019-04-22| Yes, begin in the afternoon |
+| Re-exam week starts | 2019-04-15 | - |
+| Assembly evaluation | 2019-04-16 | No |
+| Start running genome annotation | 2019-04-22 | Yes, begin in the afternoon |
+
+Table 2 -
 
 
 ## Plan for long running times

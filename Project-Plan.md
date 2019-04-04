@@ -38,9 +38,9 @@ In table 1 below is preliminary estimation of the time for each analysis and the
 | Reads quality control | FastQC | 5 min |
 | Reads preprocessing | Trimmomatic | 10 min per file (2 cores) |
 | Genome assembly | Canu | 17 h (4 cores) |
-| Assembly correction | Pilon | 30 min (2 cores)|
-| Assembly evaluation | MUMerplot + BCFtools| 5 min (1 core) + 1 h (1 core) |
-| Genome annotation| Maker2 | 12 h (4 cores), 6 h (4 cores) |
+| Assembly correction | Pilon | 30 min (2 cores) |
+| Assembly evaluation | MUMerplot + BCFtools | 5 min (1 core) + 1 h (1 core) |
+| Genome annotation | Maker2 | 12 h (4 cores), 6 h (4 cores) |
 | Alignment | BWA + Tophat | 1 h (2 cores) + 5 h (2 cores) |
 | Differential expression | Htseq | < 5 min) |
 Table 1 - Time estimation of each analysis

@@ -43,7 +43,7 @@ In table 1 below is preliminary estimation of the time for each analysis and the
 | Assembly evaluation | MUMerplot + BCFtools | 5 min (1 core) + 1 h (1 core) |
 | Genome annotation | Maker2 | 12 h (4 cores), 6 h (4 cores) |
 | Alignment | BWA + Tophat | 1 h (2 cores) + 5 h (2 cores) |
-| Differential expression | Htseq | < 5 min) |
+| Differential expression | Htseq | < 5 min |
 
 Table 1 - Time estimation of each analysis
 
@@ -53,9 +53,10 @@ Completion of certain analyses conclude major checkpoints in the project and is 
 | Checkpoint | Deadline | Long running time? | 
 | ---------- | -------- | ------------------ |
 | Start running genome assembly | 2019-04-12| Yes, begin at start of a week-end or afternoon |
-| Re-exam week starts | 2019-04-15 | - |
+| Re-exam week starts | 2019-04-15 | No, but opportunity to run long jobs |
 | Assembly evaluation | 2019-04-16 | No |
 | Start running genome annotation | 2019-04-22 | Yes, begin in the afternoon |
+| Start running transcriptome assembly | 2019-04-16 | Run over night |
 
 Table 2 -
 

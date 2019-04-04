@@ -34,7 +34,7 @@ Lastly, for the transcriptome assembly and differential expression will be deter
 # Time frame
 In table 1 below is preliminary estimation of the time for each analysis and the accompaning software to perform the analysis.
 | Analysis | Software | Estimated run-time | 
-| -------- |----------| ------------------ |
+| -------- | -------- | ------------------ |
 | Reads quality control | FastQC | 5 min |
 | Reads preprocessing | Trimmomatic | 10 min per file (2 cores) |
 | Genome assembly | Canu | 17 h (4 cores) |

@@ -11,3 +11,11 @@
 * Somewhat assured that the program would run smoothly I created a batch script called "canu_assembly_sbatch_script.sh" that can be found in my repository. The program queued my first job to perform the genome assembly of the PacBio raw_data.
 
 <hr>
+
+<hr>
+
+### Friday 2019-04-05
+* Briefly viewed the result from the genome assembly and tried to get a grip on what had been done. Had received many output files but it seemed like the *.contig.fasta was the actual assembly
+* Next step was to do Pilon to correct the assembly with Illumina reads. Pilon requires .BAM files as input, which I had none of from the output of the assembly. BAM files are alignment files, so before doing Pilon I needed to do an alignment of the Illumina reads with the PacBio assembly. This can be done using the software BWA. 
+* BWA was somewhat complicated to understand in terms of input parameters. Following a guide I initially made an index run (bwa index) with the pacbio assembly, which created various output files that supposedly was to be used in a following run. The line that was used was bwa index -a bwtsw "assembly file". The "bwtsw" flag is used for large genomes, the flag "is" used for small genomes. 
+* The result from the index run were used as input in the next run using bwa mem. Additionally, the paired Illumina reads was also used as input. This run was estimated to take >1 h to run and the time left on the lab was less than that. So, a batch script was created and the run was queued. 

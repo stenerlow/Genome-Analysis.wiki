@@ -19,3 +19,9 @@
 * The result from the index run were used as input in the next run using bwa mem. Additionally, the paired Illumina reads was also used as input. This run was estimated to take >1 h to run and the time left on the lab was less than that. So, a batch script was created and the run was queued. 
 
 <hr>
+
+## Week 15
+<hr>
+### Thursday 2019-04-11
+<hr>
+* Viewed the result from BWA, which had created a file with the extension .sam. In order to use this file in the Pilon correction, a compressed version of the sam file was needed with the extension .bam. This was done using the module samtools, by writing the following line in the command line: 'samtools view -S -b alignment_bwa.sam > alignment_bwa.bam'

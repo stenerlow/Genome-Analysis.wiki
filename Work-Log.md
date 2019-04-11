@@ -21,7 +21,13 @@
 <hr>
 
 ## Week 15
+
 <hr>
+
 ### Thursday 2019-04-11
+
 <hr>
+
 * Viewed the result from BWA, which had created a file with the extension .sam. In order to use this file in the Pilon correction, a compressed version of the sam file was needed with the extension .bam. This was done using the module samtools, by writing the following line in the command line: 'samtools view -S -b alignment_bwa.sam > alignment_bwa.bam'
+* Pilon also required sorted and indexed files. This was done by running the following commands: 'samtools sort alignment_bwa.bam -o alignment_bwa.sorted.bam' and 'samtools index -b alignment_bwa.sorted.bam
+* Now Pilon was read to be used. This was done using the following command: 'pilon --genome /home/osst6659/genome_analyses/analyses/02_pacbio_illumina_alignment/2019_04_04_scaffold_10_pacbio_assembly.contigs.fasta --bam alignment_bwa.sorted.bam --output pilon_improved_assembly --outdir /home/osst6659/genome_analyses/analyses/02_pacbio_illumina_alignment/Pilon_improvement/ --diploid --threads 2'

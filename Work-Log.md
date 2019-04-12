@@ -39,3 +39,5 @@ This seemed to fail due to high memory usage (which might be due to each core ha
 * I picked up where i left yesterday and decided to beging with the transcriptome assembly before doing the genome annotation. We had to fastq files that needed trimming before doing assembly, so that became my first task. I used Trimmomatic/0.36 and used the following commad to run it: 'java -jar /sw/apps/bioinfo/trimmomatic/0.36/rackham/trimmomatic-0.36.jar PE -threads 2 -trimlog trimmomatic_log /home/osst6659/ge
 nome_analyses/data/raw_data/transcriptome/untrimmed/SRR6040095_scaffold_10.1.fastq.gz /home/osst6659/genome_analyses/data/raw_data/transcriptome/untrimmed/SRR6040095_scaffo
 ld_10.2.fastq.gz -baseout SR6040095_scaffold_10_trimmed LEADING:3 TRAILING:3'
+* Next, I wanted to do the transcriptome assembly. This was to be done using TopHat. TopHat requires a bowtie index file. THis was created from the assembled genome using the following command: bowtie2 -build pilon_improved_assembly.fasta genome_index_base
+* Now TopHat was next. 

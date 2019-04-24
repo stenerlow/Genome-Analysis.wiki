@@ -41,3 +41,15 @@ nome_analyses/data/raw_data/transcriptome/untrimmed/SRR6040095_scaffold_10.1.fas
 ld_10.2.fastq.gz -baseout SR6040095_scaffold_10_trimmed LEADING:3 TRAILING:3'
 * Next, I wanted to do the transcriptome assembly. This was to be done using TopHat. TopHat requires a bowtie index file. THis was created from the assembled genome using the following command: bowtie2 -build pilon_improved_assembly.fasta genome_index_base
 * Now TopHat was next. 
+
+<hr>
+
+## Week 17
+
+<hr> 
+
+### Wednesday 2019-04-24
+
+* Ran my batch script 'top_hat_alignment.sh'. Some error in the -o flag must have been present, as the script just wrote the result to a tophat_out directory, meaning that each successive sequence result was overwritten. 
+* The script looked fine but i changed the order of the flags, hope it will work out better
+* Ran FastQC on the untrimmed transcriptome sequences with the following command: 'fastqc -o ~/genome_analyses/analyses/05_fastqc/ SRR6040095_scaffold_10.1.fastq.gz SRR6040095_scaffold_10.2.fastq.gz'. The results are located in the directory /05_fastqc

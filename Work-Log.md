@@ -46,10 +46,16 @@ ld_10.2.fastq.gz -baseout SR6040095_scaffold_10_trimmed LEADING:3 TRAILING:3'
 
 ## Week 17
 
-<hr> 
-
 ### Wednesday 2019-04-24
 
 * Ran my batch script 'top_hat_alignment.sh'. Some error in the -o flag must have been present, as the script just wrote the result to a tophat_out directory, meaning that each successive sequence result was overwritten. 
 * The script looked fine but i changed the order of the flags, hope it will work out better
 * Ran FastQC on the untrimmed transcriptome sequences with the following command: 'fastqc -o ~/genome_analyses/analyses/05_fastqc/ SRR6040095_scaffold_10.1.fastq.gz SRR6040095_scaffold_10.2.fastq.gz'. The results are located in the directory /05_fastqc
+* Tried running several batch scripts with somw improvements but they all failed. Read the slurm report and I git the error disc quota exceeded. I also tried pulling from my github which also generated the same message. THe filesmon github are smaller than 1 Mb so it seemed very strange.
+
+<hr> 
+
+### Thursday 2019-04-25
+
+* Using the 'uquota' command, I found out that i  had occupied 28 Gb out of the 32 available. This does not explain why I couldn't pull from git yesterday, but when I tried today, it worked. 
+* I took the opportunity to free up some space by deleting some large files that I believed I didn't need. I removed over 10 Gb of data, but running the uquota command again, the 28 Gb hadn't changed. Hopefully, this was just due to some delay on Uppmax's side. 

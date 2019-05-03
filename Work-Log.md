@@ -67,4 +67,11 @@ ld_10.2.fastq.gz -baseout SR6040095_scaffold_10_trimmed LEADING:3 TRAILING:3'
 ### Thursday 2019-05-03
 
 * All the runs with Trinity so far hae failed and the error says disc quota exceeded eveery time. I got the tip to merge all the BAM files from tophat into one. This, in fact, was supposedly what I should have done from the start
-* I also had a theory that the scaffold that I had trimmed myself (Scaffold 95) contained some error (this was before i got the tip to merge). So I decided to redo it, this was done with the following command: [code] java -jar /sw/apps/bioinfo/trimmomatic/0.36/rackham/trimmomatic-0.36.jar PE -threads 2 -trimlog trimmomatic_log /home/osst6659/ge nome_analyses/data/raw_data/transcriptome/untrimmed/SRR6040095_scaffold_10.1.fastq.gz /home/osst6659/genome_analyses/data/raw_data/transcriptome/untrimmed/SRR6040095_scaffo ld_10.2.fastq.gz -baseout SR6040095_scaffold_10_trimmed LEADING:3 TRAILING:3 [/code] on one of the worker nodes expecting it to be fast, but it took the entire lab and I got nothing more done. At the end 
+* I also had a theory that the scaffold that I had trimmed myself (Scaffold 95) contained some error (this was before i got the tip to merge). So I decided to redo it, this was done with the following command: `java -jar /sw/apps/bioinfo/trimmomatic/0.36/rackham/trimmomatic-0.36.jar PE -threads 2 -trimlog trimmomatic_log /home/osst6659/ge nome_analyses/data/raw_data/transcriptome/untrimmed/SRR6040095_scaffold_10.1.fastq.gz /home/osst6659/genome_analyses/data/raw_data/transcriptome/untrimmed/SRR6040095_scaffo ld_10.2.fastq.gz -baseout SR6040095_scaffold_10_trimmed LEADING:3 TRAILING:3`. I expected running tophat on the trimmed scaffold 95 to be rather quick on one of the worker nodes, but it took the entire lab and I got nothing more done. At the end I sent away the batch script temp_tophat.sh to do it instead. 
+
+<hr>
+
+### Friday 2019-05-03
+
+* Using a batch script I merged and sorted my BAM files using the script merge_sort_bam.sh
+* Also using a batch script I tried running Trinity on the output of the merge_sort_bam.sh. Prior to this I also removed as much files as I dared from UPPMAX, leaving only 10 GB out of 32 Gb occupied. 

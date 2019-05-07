@@ -75,3 +75,12 @@ ld_10.2.fastq.gz -baseout SR6040095_scaffold_10_trimmed LEADING:3 TRAILING:3'
 
 * Using a batch script I merged and sorted my BAM files using the script merge_sort_bam.sh
 * Also using a batch script I tried running Trinity on the output of the merge_sort_bam.sh. Prior to this I also removed as much files as I dared from UPPMAX, leaving only 10 GB out of 32 Gb occupied. 
+
+<hr>
+
+## Week 19
+
+### Tuesday 2019-05-07
+
+* Had a discussion with one of the TA:s regarding how we were supposed to move on with this problem. He suggested that we normalize our reads as we are not interested in the differential expression at this stage of the lab. UInfourtunately, we realized that normalixation is done by default in the latest verison of trinity. 
+* Next, he suggested that we use the flag --full_cleanup, which makes the command only retain the fasta file at output. I changed my trinity.sh batch script accordingly and queued the batch script. The script has been started and I am now waiting for the result.

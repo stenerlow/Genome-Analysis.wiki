@@ -59,6 +59,9 @@ This seemed to fail due to high memory usage (which might be due to each core ha
 
 * Using the 'uquota' command, I found out that i  had occupied 28 Gb out of the 32 available. This does not explain why I couldn't pull from git yesterday, but when I tried today, it worked. 
 * I took the opportunity to free up some space by deleting some large files that I believed I didn't need. I removed over 10 Gb of data, but running the uquota command again, the 28 Gb hadn't changed. Hopefully, this was just due to some delay on Uppmax's side. 
+* Fixed the issue with tophat and it completed sucessfully, using the script `top_hat_alignment.sh`
+* Tried running Trinity with the output files from tophat. I sorted the bam files first before using them in Trinity. I used the Trinity.sh batch script
+* The run failed, saying that the disc quota was exceeded.
 
 <hr>
 
@@ -66,7 +69,7 @@ This seemed to fail due to high memory usage (which might be due to each core ha
 
 ### Thursday 2019-05-03
 
-* All the runs with Trinity so far hae failed and the error says disc quota exceeded eveery time. I got the tip to merge all the BAM files from tophat into one. This, in fact, was supposedly what I should have done from the start
+* All the runs with Trinity so far have failed and the error says disc quota exceeded eveery time. I got the tip to merge all the BAM files from tophat into one. This, in fact, was supposedly what I should have done from the start
 * I also had a theory that the scaffold that I had trimmed myself (Scaffold 95) contained some error (this was before i got the tip to merge). So I decided to redo it, this was done with the following command: `java -jar /sw/apps/bioinfo/trimmomatic/0.36/rackham/trimmomatic-0.36.jar PE -threads 2 -trimlog trimmomatic_log /home/osst6659/ge nome_analyses/data/raw_data/transcriptome/untrimmed/SRR6040095_scaffold_10.1.fastq.gz /home/osst6659/genome_analyses/data/raw_data/transcriptome/untrimmed/SRR6040095_scaffo ld_10.2.fastq.gz -baseout SR6040095_scaffold_10_trimmed LEADING:3 TRAILING:3`. I expected running tophat on the trimmed scaffold 95 to be rather quick on one of the worker nodes, but it took the entire lab and I got nothing more done. At the end I sent away the batch script temp_tophat.sh to do it instead. 
 
 <hr>

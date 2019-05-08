@@ -8,7 +8,7 @@
 * Cleared up some misunderstandings regarding which analyses we were supposed to run. We reached the conclusion that Canu will handle the quality control and trimming for the PacBio reads, we will have to do trimming of the Illumina reads and no trimming/quality control will be needed for the transcriptome reads-
 * Read up some on Canu. Decided that reading on anything other than the default parameters would have to wait. I decided that the first runs would run on the default parameters and make modifications in runs of the future. 
 * Before running a batch job, I tried running Canu on just one read from the scaffold. The runs seemed to finish but I received an error message saying that no plots could be created and that division by 0 was not allowed. i asked one of the TAs and we figured that it might have to do with the run only using one read. 
-* Somewhat assured that the program would run smoothly I created a batch script called "canu_assembly_sbatch_script.sh" that can be found in my repository. The program queued my first job to perform the genome assembly of the PacBio raw_data.
+* Somewhat assured that the program would run smoothly I created a batch script called `canu_assembly_sbatch_script.sh` that can be found in my repository. The program queued my first job to perform the genome assembly of the PacBio raw_data.
 
 <hr>
 
@@ -28,17 +28,17 @@
 
 <hr>
 
-* Viewed the result from BWA, which had created a file with the extension .sam. In order to use this file in the Pilon correction, a compressed version of the sam file was needed with the extension .bam. This was done using the module samtools, by writing the following line in the command line: 'samtools view -S -b alignment_bwa.sam > alignment_bwa.bam'
-* Pilon also required sorted and indexed files. This was done by running the following commands: 'samtools sort alignment_bwa.bam -o alignment_bwa.sorted.bam' and 'samtools index -b alignment_bwa.sorted.bam
-* Now Pilon was read to be used. This was done using the following command: 'pilon --genome /home/osst6659/genome_analyses/analyses/02_pacbio_illumina_alignment/2019_04_04_scaffold_10_pacbio_assembly.contigs.fasta --bam /home/osst6659/genome_analyses/analyses/02_pacbio_illumina_alignment/alignment_bwa.sorted.bam --output pilon_improved_assembly --outdir /home/osst6659/genome_analyses/analyses/02_pacbio_illumina_alignment/Pilon_improvement/ --diploid --threads 2'
-This seemed to fail due to high memory usage (which might be due to each core haing a reserved RAM?). In order to fix this, I ran a batch script instead called 'pilon_improvement.sh', running on 4 cores.
+* Viewed the result from BWA, which had created a file with the extension .sam. In order to use this file in the Pilon correction, a compressed version of the sam file was needed with the extension .bam. This was done using the module samtools, by writing the following line in the command line: `samtools view -S -b alignment_bwa.sam > alignment_bwa.bam`
+* Pilon also required sorted and indexed files. This was done by running the following commands: `samtools sort alignment_bwa.bam -o alignment_bwa.sorted.bam` and 'samtools index -b alignment_bwa.sorted.bam
+* Now Pilon was read to be used. This was done using the following command: `pilon --genome /home/osst6659/genome_analyses/analyses/02_pacbio_illumina_alignment/2019_04_04_scaffold_10_pacbio_assembly.contigs.fasta --bam /home/osst6659/genome_analyses/analyses/02_pacbio_illumina_alignment/alignment_bwa.sorted.bam --output pilon_improved_assembly --outdir /home/osst6659/genome_analyses/analyses/02_pacbio_illumina_alignment/Pilon_improvement/ --diploid --threads 2`
+This seemed to fail due to high memory usage (which might be due to each core haing a reserved RAM?). In order to fix this, I ran a batch script instead called `pilon_improvement.sh`, running on 4 cores.
 
 <hr>
 
 ### Friday 2019-04-12
-* I picked up where i left yesterday and decided to beging with the transcriptome assembly before doing the genome annotation. We had to fastq files that needed trimming before doing assembly, so that became my first task. I used Trimmomatic/0.36 and used the following commad to run it: 'java -jar /sw/apps/bioinfo/trimmomatic/0.36/rackham/trimmomatic-0.36.jar PE -threads 2 -trimlog trimmomatic_log /home/osst6659/ge
-nome_analyses/data/raw_data/transcriptome/untrimmed/SRR6040095_scaffold_10.1.fastq.gz /home/osst6659/genome_analyses/data/raw_data/transcriptome/untrimmed/SRR6040095_scaffo
-ld_10.2.fastq.gz -baseout SR6040095_scaffold_10_trimmed LEADING:3 TRAILING:3'
+* I picked up where i left yesterday and decided to beging with the transcriptome assembly before doing the genome annotation. We had to fastq files that needed trimming before doing assembly, so that became my first task. I used Trimmomatic/0.36 and used the following commad to run it: `java -jar /sw/apps/bioinfo/trimmomatic/0.36/rackham/trimmomatic-0.36.jar PE -threads 2 -trimlog trimmomatic_log /home/osst6659/ge`
+`nome_analyses/data/raw_data/transcriptome/untrimmed/SRR6040095_scaffold_10.1.fastq.gz /home/osst6659/genome_analyses/data/raw_data/transcriptome/untrimmed/SRR6040095_scaffo`
+`ld_10.2.fastq.gz -baseout SR6040095_scaffold_10_trimmed LEADING:3 TRAILING:3`
 * Next, I wanted to do the transcriptome assembly. This was to be done using TopHat. TopHat requires a bowtie index file. THis was created from the assembled genome using the following command: bowtie2 -build pilon_improved_assembly.fasta genome_index_base
 * Now TopHat was next. 
 
@@ -48,10 +48,10 @@ ld_10.2.fastq.gz -baseout SR6040095_scaffold_10_trimmed LEADING:3 TRAILING:3'
 
 ### Wednesday 2019-04-24
 
-* Ran my batch script 'top_hat_alignment.sh'. Some error in the -o flag must have been present, as the script just wrote the result to a tophat_out directory, meaning that each successive sequence result was overwritten. 
+* Ran my batch script `top_hat_alignment.sh`. Some error in the -o flag must have been present, as the script just wrote the result to a tophat_out directory, meaning that each successive sequence result was overwritten. 
 * The script looked fine but i changed the order of the flags, hope it will work out better
-* Ran FastQC on the untrimmed transcriptome sequences with the following command: 'fastqc -o ~/genome_analyses/analyses/05_fastqc/ SRR6040095_scaffold_10.1.fastq.gz SRR6040095_scaffold_10.2.fastq.gz'. The results are located in the directory /05_fastqc
-* Tried running several batch scripts with somw improvements but they all failed. Read the slurm report and I git the error disc quota exceeded. I also tried pulling from my github which also generated the same message. THe filesmon github are smaller than 1 Mb so it seemed very strange.
+* Ran FastQC on the untrimmed transcriptome sequences with the following command: `fastqc -o ~/genome_analyses/analyses/05_fastqc/ SRR6040095_scaffold_10.1.fastq.gz SRR6040095_scaffold_10.2.fastq.gz'. The results are located in the directory /05_fastqc`
+* Tried running several batch scripts with somw improvements but they all failed. Read the slurm report and I git the error disc quota exceeded. I also tried pulling from my github which also generated the same message. THe files on github are smaller than 1 Mb so it seemed very strange.
 
 <hr> 
 
@@ -73,8 +73,8 @@ ld_10.2.fastq.gz -baseout SR6040095_scaffold_10_trimmed LEADING:3 TRAILING:3'
 
 ### Friday 2019-05-03
 
-* Using a batch script I merged and sorted my BAM files using the script merge_sort_bam.sh
-* Also using a batch script I tried running Trinity on the output of the merge_sort_bam.sh. Prior to this I also removed as much files as I dared from UPPMAX, leaving only 10 GB out of 32 Gb occupied. 
+* Using a batch script I merged and sorted my BAM files using the script `merge_sort_bam.sh`
+* Also using a batch script I tried running Trinity on the output of the `merge_sort_bam.sh`. Prior to this I also removed as much files as I dared from UPPMAX, leaving only 10 GB out of 32 Gb occupied. 
 
 <hr>
 
@@ -84,3 +84,4 @@ ld_10.2.fastq.gz -baseout SR6040095_scaffold_10_trimmed LEADING:3 TRAILING:3'
 
 * Had a discussion with one of the TA:s regarding how we were supposed to move on with this problem. He suggested that we normalize our reads as we are not interested in the differential expression at this stage of the lab. UInfourtunately, we realized that normalixation is done by default in the latest verison of trinity. 
 * Next, he suggested that we use the flag --full_cleanup, which makes the command only retain the fasta file at output. I changed my trinity.sh batch script accordingly and queued the batch script. The script has been started and I am now waiting for the result.
+* The flag didn't work so I was suggested to move everything that wasn't necessary for the run to my own computer. I did that leaving about 25 GB free on the Uppmax computer, but the run failed after 2 hours again.

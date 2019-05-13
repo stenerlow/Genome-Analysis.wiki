@@ -119,5 +119,7 @@ This meant that tophat is only to be used on four files instead of all nine like
 ### Monday 2019-05-13
 
 * Evaluated the output of Trinity a bit more. The size seems to be around 10 Gb of data, but I don't know if all of it's necessary. I know that the file with .fasta extension is important, but that is only 20
-* We got some advice from Alejandro that we should save backups bofre and after each time we run the `maker` command, as they had some issues last year when they ran augustus that caused the prediciton to have 0 hits and it overwrote they input files. ¨
+* We got some advice from Alejandro that we should save backups bofre and after each time we run the `maker` command, as they had some issues last year when they ran augustus that caused the prediciton to have 0 hits and it overwrote they input files. 
 * He also told us to only train with SNAP 2 times, as it otherwise would overtrain the predictor
+* Started the first step of maker runnibg the command `maker -CTL` in my 08_genome_annotation directory, creating a few .ctl files
+* In the `maker_opts.ctl` i changed the path to `genome='PATH'` and `est='PATH'` to match my genome assembly and trinity alignment. 

@@ -88,3 +88,36 @@ This seemed to fail due to high memory usage (which might be due to each core ha
 * Had a discussion with one of the TA:s regarding how we were supposed to move on with this problem. He suggested that we normalize our reads as we are not interested in the differential expression at this stage of the lab. UInfourtunately, we realized that normalixation is done by default in the latest verison of trinity. 
 * Next, he suggested that we use the flag --full_cleanup, which makes the command only retain the fasta file at output. I changed my trinity.sh batch script accordingly and queued the batch script. The script has been started and I am now waiting for the result.
 * The flag didn't work so I was suggested to move everything that wasn't necessary for the run to my own computer. I did that leaving about 25 GB free on the Uppmax computer, but the run failed after 2 hours again.
+
+### Thursday 2019-05-09
+
+* Another participant on paper 5 had some discussion with the TA:s and course administrator to try solve the problems. 
+* After some sharing of my data and what procedures I had taken with this student they figured that all RNA reads were not supposed to be used. 
+
+
+More specifically the different read-files originate from different parts of the fruit:
+
+* SRR6040092 contains leaf RNA
+* SRR6040093 contains root RNA
+* SRR6040096 contains stem RNA
+* The rest of the files are all aril RNA
+This meant that tophat is only to be used on four files instead of all nine like we had done previously
+
+### Friday 2019-05-10
+
+* Tried running a script doing all the analysis prior to Trinity as well as running trinity in the same script called `tophat_mergeSort_bam_trinity.sh`. I chose scaffolds 0092, 0093, 0094 and 0096. Everything worked but trinity, which again reached the max quota... 
+
+### Sunday 2019-05-12
+
+* I looked at the original sizes of the RNA reads and realized that 0094 was much larger than many of the other files, so i instead chose the smallest files, which were 0092, 0093, 0096 and 0097. Doing this Trinity was finally successful. 
+* It was a bit unfortunate that neither the autors in the articel mentioned any of this and that our TA was not present when this problem occured. But nonetheless it's nice to have this step finished and I will now move on to doing the genome annotation using MAKER.
+
+<hr>
+
+## Week 20
+
+### Monday 2019-05-13
+
+* Evaluated the output of Trinity a bit more. The size seems to be around 10 Gb of data, but I don't know if all of it's necessary. I know that the file with .fasta extension is important, but that is only 20
+* We got some advice from Alejandro that we should save backups bofre and after each time we run the `maker` command, as they had some issues last year when they ran augustus that caused the prediciton to have 0 hits and it overwrote they input files. ¨
+* He also told us to only train with SNAP 2 times, as it otherwise would overtrain the predictor

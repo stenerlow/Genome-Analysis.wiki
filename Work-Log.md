@@ -123,3 +123,10 @@ This meant that tophat is only to be used on four files instead of all nine like
 * He also told us to only train with SNAP 2 times, as it otherwise would overtrain the predictor
 * Started the first step of maker runnibg the command `maker -CTL` in my 08_genome_annotation directory, creating a few .ctl files
 * In the `maker_opts.ctl` i changed the path to `genome='PATH'` and `est='PATH'` to match my genome assembly and trinity alignment. 
+
+<hr>
+
+### Wednesday 2019-05-15
+
+* I created a copy of the output from the run above to make sure that if any errors occurred I would have a backup to fall back to. 
+* I begun on step 2 in the guide but when I reached the step where to run the hmm using SNAP, I waited as other people with the same paper had encountered a problem where the prediction found 0 genes. So I figured I'd wait until the lab to find answers to this

@@ -136,3 +136,9 @@ This meant that tophat is only to be used on four files instead of all nine like
 ### Thursday 2019-05-16
 
 * The problem with 0 genes seems to just be due to some random occurence. So I just ran followed step 2 entirely and then queued a batch script `maker_2.sh` to run maker again with SNAP.
+
+<hr>
+
+### Friday 2019-05-17
+
+* The run timed out before it finished, so I tried it again but with 20 hours instead of 10 hours on 4 cores.

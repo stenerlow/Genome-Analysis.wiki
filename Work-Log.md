@@ -142,3 +142,17 @@ This meant that tophat is only to be used on four files instead of all nine like
 ### Friday 2019-05-17
 
 * The run timed out before it finished, so I tried it again but with 20 hours instead of 10 hours on 4 cores.
+
+### Saturday 2019-05-18
+
+* The run once again provided 0 genes and I'm starting to panick about not being able to make the basic analyses in time.
+
+## Week 21
+
+### Monday 2019-05-19
+
+* Decided to visit Lisa for guidance, and we had a long discussion that really didn't end in anything.
+* She redirected us to Alejandro whom we had another long discussion with on how we could solve the 0 genes issue. He told us that our assembly was terrible (which is to be expected) and that it might cause the 0 genes issue. 
+* He told us that if we could show that our assembly is bad by comparing it to the reference, we would be alloqed to use the reference in Maker instead, which might solve the issue. 
+* Alejandro also suggested that we combined the genome guided annotation with protein guided. So I once again ran maker from scratch, now using both a reference genome and protein. 
+* The problem with Augustus had supposedly happen before but Alejandro was not 100 % certain in how to solve it, so he redirected us to Ahmed. I contacted Ahmed about this and he came back with a possible solution. I have yet to try it. 

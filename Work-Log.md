@@ -149,7 +149,7 @@ This meant that tophat is only to be used on four files instead of all nine like
 
 ## Week 21
 
-### Monday 2019-05-19
+### Monday 2019-05-20
 
 * Decided to visit Lisa for guidance, and we had a long discussion that really didn't end in anything.
 * She redirected us to Alejandro whom we had another long discussion with on how we could solve the 0 genes issue. He told us that our assembly was terrible (which is to be expected) and that it might cause the 0 genes issue. 
@@ -157,12 +157,21 @@ This meant that tophat is only to be used on four files instead of all nine like
 * Alejandro also suggested that we combined the genome guided annotation with protein guided. So I once again ran maker from scratch, now using both a reference genome and protein. 
 * The problem with Augustus had supposedly happen before but Alejandro was not 100 % certain in how to solve it, so he redirected us to Ahmed. I contacted Ahmed about this and he came back with a possible solution. I have yet to try it. 
 
-### Tuesday 2019-05-20
+### Tuesday 2019-05-21
 
 * Tried the fix Ahmed suggested but another problem occurred.
 
-### Wednesday 2019-05-21 
+### Wednesday 2019-05-22 
 
 * The new problem was fixed with Ahmed's help. I had apparentely copied the config directory from augustus wrongly. 
 * The optimization seemed to work now, so I sent away a batch script and I currently wait for the resulut.
 * Began reading up on the differential expression as well. I've decided to keep it as basic as possible by trying to determine what differentiates the fruit from the other samples. HtSeq seems to be the most straightforward software to use but I need to read up on Dseq2 as well. 
+* Got back a result which said I had some 600 genes and different parameters. Last step was to run run maker one last time, providing the species arabidopsis to maker and changing the parameter `keep_preds=0` from 0 to 1. 
+
+### Thursday 2019-05-23
+
+* The new run with maker after augustus failed due to timeout, so I ran it again, this time with 20 h
+* At the lab I had basically nothing to do as I was just waiting for my run to finsih, so I asked Alejandro I could use the ncbi annotation so that I could continue with differential expression. He said that it would be totally fine, as long as I could motivate why, show what attempts I had done and could prove that my annotation was really bad. 
+* So I decided that due to my very limited time I would go with the NCBI annotation. I also downloaded the protein fasta sequences for scaffold 10 and ran it through EggNOG mapper in order to get an understanding of how what the proteins in our scaffold does.
+
+

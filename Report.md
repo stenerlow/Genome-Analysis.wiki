@@ -2,7 +2,8 @@
 
 Here are the steps taken in order to complete the analyses documneted. Figure 1 displays a rough outline of the pipline. For a more detailed description of the work and decisions taken, please see the Work Log page.
 
-![](https://github.com/stenerlow/Genome-Analysis/blob/master/pipeline.png) 
+![](https://github.com/stenerlow/Genome-Analysis/blob/master/pipeline.png)
+_Figure 1 - Rough outline of the pipeline used to perfrom a whole genome assembly of Durian._ 
 
 * Run Canu to get a first assembly of the the Pacbio reads, see `canu_assembly_sbatch_script.sh`. The result is a fasta sequence.
 * Use Pilon to improve the assembly. To run Pilon a BAM-file is required. To get these the software BWA was used.

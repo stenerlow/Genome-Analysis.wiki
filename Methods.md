@@ -70,6 +70,9 @@ No errors were encountered, so no measures to remove errors were necessary. The 
 
 ## Differential Expression
 
-* Since the annotation had been taken from NCBI, the RNA reads had to be aligned to the assembly they had made as well. Like previously, from the NCBI assembly, an index file was created with `bowtie2 -build pilon_improved_assembly.fasta genome_index_base`
+* Since the annotation had been taken from NCBI, the RNA reads had to be aligned to the assembly they had made as well. Like previously, from the NCBI assembly, an index file was created with `bowtie2 -build ncbi_ref.fasta genome_index_base`.
+* Using TopHat and the script `tophat_sort.sh`, the RNA reads were aligned to there reference genome and sorted in on go. 
+* The software to count the expression of the RNA reads was HTSeq. This assumes a .gtf format on the annotation and that the genes are sorted by name as default. The latter was an easy fix by adding an -n flag on the sorting. The annotation from NCBI was on .gff3 format, so it needed to be converted to .gtf. This was done with `gffread my.gff3 -T -o my.gtf`
+* Before running HTSeq, a decision on what differential expression to be investigated. It was determined to find out the differences in expression between fruit tissue and the other plant parts. For this, the following reads were used: SRR6040092_scaffold_10 (leaf RNA), SRR6040093_scaffold_10 (root RNA), SRR6040096_scaffold_10 (stem RNA), SRR6040097_scaffold_10 (fruit RNA). 
 
 

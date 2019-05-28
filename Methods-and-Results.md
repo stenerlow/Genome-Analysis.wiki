@@ -68,4 +68,8 @@ No errors were encountered, so no measures to remove errors were necessary. The 
 * `maker_1.sh` was run again. It was set to run for 20 h but timed out before it could finish. 
 * Maker was attempted several times but never succeeded, leaving only an initial, untrained SNAP prediction for annotation. Time was running out and the assessment that the inital SNAP annotation would just cause more problems was made. In order to have time to do differential expression, the annotation that the researchers from the paper had made was taken instead from NCBI.
 
+## Differential Expression
+
+* Since the annotation had been taken from NCBI, the RNA reads had to be aligned to the assembly they had made as well. Like previously, from the NCBI assembly, an index file was created with `bowtie2 -build pilon_improved_assembly.fasta genome_index_base`
+
 

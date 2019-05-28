@@ -38,4 +38,34 @@ Here are the software and steps taken described, accompanied with complications 
 /home/osst6659/genome_analyses/analyses/04_transcriptome_assembly/SCAFFOLD_0097/accepted_hits.bam \
 /home/osst6659/genome_analyses/analyses/04_transcriptome_assembly/SCAFFOLD_0096/accepted_hits.bam` and the output was sorted with `samtools sort /home/osst6659/genome_analyses/analyses/04_transcriptome_assembly/merged_tophat_out.bam -o /home/osst6659/genome_analyses/analyses/04_transcriptome_assembly/merged_sorted_tophat.bam`.
 * The transcriptome was assembled using the genome assembly's index files and the aligned RNA-seq reads, see `trinity.sh`. 
+* The transcriptome assembly was assessed using the software Transrate with `transrate --assembly Trinity-GG.fasta`
+
+## Genome annotation
+
+* The annotation was done using Maker. Initially, control files were created with the command `maker -CTL`.
+* The `maker_opts.ctl` was edtited to point to contain the file path to the genome assembly and the transcriptome assembly respectively. EST parameter was set to 1 as the annotation was guided with a transcriptome. The command `maker` in the batch script `maker_1.sh` was run. Every time the command maker was run, backups were created of the output. 
+* Next prediction of genes was made using SNAP. In the resulting output directory the following commands were run: 
+1. `gff3_merge -d my_assembly_datastore_index.log`
+2. `maker2zff my_assembly.all.gff`
+3. `fathom genome.ann genome.dna -validate > snap_validate_output.txt`
+4. `fathom genome.ann genome.dna -categorize 1000`
+5. `fathom uni.ann uni.dna -export 1000 -plus `
+6. `forge export.ann export.dna`
+7. `hmm-assembler.pl my_genome . > my_genome.hmm`
+No errors were encountered, so no measures to remove errors were necessary. The `maker_opts.ctl` was edited to include the path to the `my_genome.hmm` file and `est2genome` and `protein2genome` were both set to 0. 
+* The command `maker` was run again with the same batch script `maker_1.sh`. 
+* Steps 1-3 above was repeated on the output fron the new maker run. This resulted in a prediciton of 0 genes, 0 warnings and 0 errors. After consultation with the TA:s, the process should be repeated from the start as the problem had an unknown source. 
+* Multiple attempts were made but all ended up with 0 genes. Attempts were made to add protein sequences from a species of cotton to see if SNAP could produce any predicted genes. This was not the case and the decision to move on with another predictor was made. 
+* The .zff file that SNAP generated was converted to a fromat more familiar to Augustus using the script `zff2augustus_gbk.pl` and writing its result to a file with the command `zff2augustus_gbk.pl > augustus.gbk`
+* Next, the following commands were used to split the data into training and test sets, perform training and testing, optimizing and testing again:
+1. `perl randomSplit.pl augustus.gbk 100`
+2. `etraining --species=arabidopsis augustus.gbk.train`. The species arabidopsis was used as it is closely related to Durian
+3. `augustus --species=arabidopsis augustus.gbk.test | tee first_training.out`
+4. `optimize_augustus.pl --species=arabidopsis augustus.gbk.train `. This caused issues with write persmissions, which were solved by copying Augustus config file, changing permissions to the arabidopsis species directory and running the command with the flag --AUGUSTUS_CONFIG_PATH="path_to_the_copied_config_directory"
+5. `etraining --species=arabidopsis augustus.gbk.train`
+6. augustus --species=arabidopsis augustus.gbk.test | tee second_training.out
+* In the `maker_opts.ctl` file, the line `augustus_species` was changed to arabidopsis and the line `keep_preds` changed from 0 to 1
+* `maker_1.sh` was run again. It was set to run for 20 h but timed out before it could finish. 
+* Maker was attempted several times but never succeeded, leaving only an initial, untrained SNAP prediction for annotation. Time was running out and the assessment that the inital SNAP annotation would just cause more problems was made. In order to have time to do differential expression, the annotation that the researchers from the paper had made was taken instead from NCBI.
+
 

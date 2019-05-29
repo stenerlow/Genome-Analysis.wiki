@@ -24,6 +24,9 @@ For the Transcriptome assembly, I started out with using all the RNA reads. This
 ![](https://github.com/stenerlow/Genome-Analysis/blob/master/images/transrate_output.PNG)
 _Figure 5 - Output statistics after running Transrate on the transcriptome assembly._
 
+## Genome Annotation
+Unfortunately I don't have much to report on this part other than the attempts I did. After the first iteration of training with SNAP I continously received the error `0 genes, 0 OK, 0 warnings, 0 errors`. My attempts can be viewed in Methods, but i summary I tried re-doing it at least 5 times, at first with the same parameter but towards the end I added protein sequences from a species of cotton, which supposedly could aid in the prediction. This did not work either and moving on to Augustus the problems continued. Augustus initially troubled me with first with write permissions and then extremely long runtimes. The permissions was apparantly due to some software update, but the long runtimes didn't really make sense as other groups had managed without (major) problems. My only theory behind this is that the problems originated from the weird genome (and thus weird transcriptome) assembly. That it somehow messed up the algorithm of both SNAP and Augustus so that the predicitons failed and the runtimes went on forever. One classmate with the same paper managed to get some predicitons in the end, but the resulting file was examined by the TA and the rest of us and it made no sense and not lokking like a proper annotation. So for the differential expression, the author's annotation was used. 
+
 # References
 [1] Kubis, S. ”Repetitive DNA Elements as a Major Component of Plant Genomes”. Annals of Botany 82 (december 1998): 45–55. https://doi.org/10.1006/anbo.1998.0779.
 

@@ -43,6 +43,7 @@ _Figure 8 - Heatmap on the expression of the 10 genes with the largest variance.
 The genes found were assumed to play the biggest role in differentiating the fruit tissue against the other tissues. The genes were compared to results from eggNOG that was used on the annotation to find hypothetical proteins. These were cross-referenced with Uniprot and articles to determine hypothetical functions, see table 1 below. 
 
 Table 1 - Summary of some of the interseting genes provided by DESeq2.
+
 | Gene | Protein | Function | Expression in fruit vs. non-fruit | 
 | -------- | -------- | ------------------ | -------------------|
 | LOC111305006 | Putative invertase inhibitor | Breaks down sucrose | High |
@@ -50,8 +51,19 @@ Table 1 - Summary of some of the interseting genes provided by DESeq2.
 | LOC111308047 | Methionine gamma-lyase-like | Sulfuric pathways | High |
 | LOC111315877 | NAC domain-containing protein 43-like | Shoot, stem development | Low |
 
+The hypothetical proteins represented in the table were chosen as I believe they explain well why we see these expression levels. The putative invertase inhibitor breaks down sucrose to other sugars [2]. If the fruit has a phenotype of being sweet, high expression of an inhibitor that prevents the breakdown of sugars would make sense. Furthermore, the methionine gamma-lyase-like protein is speculated to play a role in the synthesis of volatile sulfuric compounds[3], and might be a contributing reason as to why the fruit smells so bad. Lastly, the low expression of NAC domain-containing protein 43-like also is in line with what one would expect in a fruit. The protein is believed to play a role in shoot and stem development in plants [4], something that isn't necessary in fruit tissue. 
+
+## Conclusions
+All in all it was fun to work with a eukaryotic genome, and the complications along the way is something I guess one need to get used to. The genome I assembled was larger than the reference, and seeing as it affects everything else along the pipeline I would have focused more on that in the beginning rather than rushing forward with the lab, if I had the opportuity to do it again. I managed to get some good results from the differential expression analysis, albeit using the reference genome and annotation, which I am happy with. The methionine gamma-lyase-like protein was even something that the authors higligthed in their paper, and I did not expect to find such acoding gene as I was only using 1 out of 600+ scaffolds. 
+
 
 # References
 [1] Kubis, S. ”Repetitive DNA Elements as a Major Component of Plant Genomes”. Annals of Botany 82 (december 1998): 45–55. https://doi.org/10.1006/anbo.1998.0779.
+[2] Du, Liqin, Hao Pang, Zilong Wang, Jian Lu, Yutuo Wei, och Ribo Huang. ”Characterization of an Invertase with pH Tolerance and Truncation of Its N-Terminal to Shift Optimum Activity toward Neutral pH”. PLoS ONE 8, nr 4 (19 april 2013). https://doi.org/10.1371/journal.pone.0062306.
+[3] Teh, Bin Tean, Kevin Lim, Chern Han Yong, Cedric Chuan Young Ng, Sushma Ramesh Rao, Vikneswari Rajasegaran, Weng Khong Lim, m.fl. ”The Draft Genome of Tropical Fruit Durian (Durio Zibethinus)”. Nature Genetics 49, nr 11 (november 2017): 1633–41. https://doi.org/10.1038/ng.3972.
+[4] ”NAC domain (IPR003441) < InterPro < EMBL-EBI”. Visited 27 may 2019. https://www.ebi.ac.uk/interpro/entry/IPR003441.
+
+
+
 
 

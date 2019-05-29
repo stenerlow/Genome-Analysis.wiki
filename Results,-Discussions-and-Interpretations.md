@@ -27,6 +27,22 @@ _Figure 5 - Output statistics after running Transrate on the transcriptome assem
 ## Genome Annotation
 Unfortunately I don't have much to report on this part other than the attempts I did. After the first iteration of training with SNAP I continously received the error `0 genes, 0 OK, 0 warnings, 0 errors`. My attempts can be viewed in Methods, but i summary I tried re-doing it at least 5 times, at first with the same parameter but towards the end I added protein sequences from a species of cotton, which supposedly could aid in the prediction. This did not work either and moving on to Augustus the problems continued. Augustus initially troubled me with first with write permissions and then extremely long runtimes. The permissions was apparantly due to some software update, but the long runtimes didn't really make sense as other groups had managed without (major) problems. My only theory behind this is that the problems originated from the weird genome (and thus weird transcriptome) assembly. That it somehow messed up the algorithm of both SNAP and Augustus so that the predicitons failed and the runtimes went on forever. One classmate with the same paper managed to get some predicitons in the end, but the resulting file was examined by the TA and the rest of us and it made no sense and not lokking like a proper annotation. So for the differential expression, the author's annotation was used. 
 
+## Differential Expression
+I had decided to compare the expression in aril (fruit) against the expression in the 3 other tissues (leaf, root and stem). After counting with HTSeq and using DESeq2 to calculate statistical components of the differential expression I decided to first plot the result from PCA (Figure 6).
+![](https://github.com/stenerlow/Genome-Analysis/blob/master/images/pca_diff_exp.PNG)
+_Figure 6 - PCA of using the different tissues, here being labled as fruit and nonfruit._
+
+This was a promising result, as we are able to separate fruit tissue from the other tissues using PC1, meaning that we have a difference in expression in the genes that display the most variance. This is further strengthened looking at the heatmap for all of the genes, Figure 7 below. 
+![](https://github.com/stenerlow/Genome-Analysis/blob/master/images/heatmap_largePNG.PNG)
+_Figure 7 - Heatmap of the expression in genes in the different tissues. Red color indicates a high expression levels and blue color indicates low expression levels._
+
+The result from PCA are somewhat verified in the heatmap. We can see genes that are highly expressed in fruit tissue while nto being so in the other tissues. This heatmap does does not however give any good indication on what genes are of the largest importance in the differential expression. For this, the 10 genes with the largest variance were filtered out and plotted in another heatmap (Figure 8).
+![](https://github.com/stenerlow/Genome-Analysis/blob/master/images/heatmap_reduced.PNG)
+_Figure 8 - Heatmap on the expression of the 10 genes with the largest variance. Red indicates high levels of xpression and blur indicates low levels of expression._
+
+The genes found were assumed to play the biggest role in differentiating the fruit tissue against the other tissues. The genes were compared to results from eggNOG that was used on the annotation to find hypothetical proteins. These were cross-referenced with Uniprot and articles to determine hypothetical functions. 
+
+
 # References
 [1] Kubis, S. ”Repetitive DNA Elements as a Major Component of Plant Genomes”. Annals of Botany 82 (december 1998): 45–55. https://doi.org/10.1006/anbo.1998.0779.
 

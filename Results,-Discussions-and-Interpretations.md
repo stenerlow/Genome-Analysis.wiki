@@ -40,7 +40,15 @@ The result from PCA are somewhat verified in the heatmap. We can see genes that 
 ![](https://github.com/stenerlow/Genome-Analysis/blob/master/images/heatmap_reduced.PNG)
 _Figure 8 - Heatmap on the expression of the 10 genes with the largest variance. Red indicates high levels of xpression and blur indicates low levels of expression._
 
-The genes found were assumed to play the biggest role in differentiating the fruit tissue against the other tissues. The genes were compared to results from eggNOG that was used on the annotation to find hypothetical proteins. These were cross-referenced with Uniprot and articles to determine hypothetical functions. 
+The genes found were assumed to play the biggest role in differentiating the fruit tissue against the other tissues. The genes were compared to results from eggNOG that was used on the annotation to find hypothetical proteins. These were cross-referenced with Uniprot and articles to determine hypothetical functions, see table 1 below. 
+
+Table 1 - Summary of some of the interseting genes provided by DESeq2.
+| Gene | Protein | Function | Expression in fruit vs. non-fruit | 
+| -------- | -------- | ------------------ | -------------------|
+| LOC111305006 | Putative invertase inhibitor | Breaks down sucrose | High |
+| LOC111313706 | Uncharacterized | N/A | High |
+| LOC111308047 | Methionine gamma-lyase-like | Sulfuric pathways | High |
+| LOC111315877 | NAC domain-containing protein 43-like | Shoot, stem development | Low |
 
 
 # References

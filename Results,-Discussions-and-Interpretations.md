@@ -2,11 +2,28 @@
 
 Initially, the assembly seemed to have worked out well. No errors were produced and I received the expected output from both Canu and Pilon. Although using the online web tool for Quast, the follwing result (Figure 1) was obatined. 
 ![](https://github.com/stenerlow/Genome-Analysis/blob/master/images/statistics_quast_pilon_vs_reference.PNG)
-_Figure 1 - Some statistics of the assemlby after Canu and Pilon_
+
+_Figure 1 - Some statistics of the assemlby after Canu and Pilon._
 
 The N50 value is ok but the number of contigs is far too many for it to be a good assembly. The assembly is fragmented, only containing a few large contigs and hundreds of small ones. The assembly was compared to the one the authors of the paper had made (Figure 2). 
 ![](https://github.com/stenerlow/Genome-Analysis/blob/master/images/cummulative_dist_pilon_vs_reference.PNG)
+
 _Figure 2 - Contigs plotted towards genome length. Red line represents my assembly, black line the reference._
 The reference consists only of one contig. This is not a result I could have expected as their assembly has been refined a lot, but 600+ contigs on the other hand is also far too many. From the graph, one can draw the conclusion that there are a few large contigs in the beginning, but quite rapidly the size of the contigs decline and remain very small. This can also be visualized ARTEMIS, ADD PICTURE HERE LATER. 
 
-Looking back at figure 2, another worrying discovery can be made. My assebly is around 5 Mbp larger than the reference. I discovered this rather late and wish I could have done something about it before the course ended, but I didn't. My hypothises about why my assemlby as so much larger mainly has to do with plants in general. Plants are known to have highly repetitive and heterozygous. This might have caused complications for the assembler, and if there are long repetitive sequences in parts of the genome, Canu could assemble more than what's actually there. A note to keep in mind is that the authors initially went with Canu for the assembly but went with another assembler (FALCON) instead which was better adapted to the heterozygosity of Durian. 
+Looking back at figure 2, another worrying discovery can be made. My assebly is around 5 Mbp larger than the reference. I discovered this rather late and wish I could have done something about it before the course ended, but I didn't. My hypothises about why my assemlby is so much larger mainly has to do with plants in general. Plants are known to have highly repetitive and heterozygous genomes [1]. This might have caused complications for the assembler, and if there are long repetitive sequences in parts of the genome, Canu could assemble more than what's actually there. A note to keep in mind is that the authors initially went with Canu for the assembly but chose to go forward with another assembler (FALCON) instead which was better adapted to the heterozygosity of Durian. Changing assembler seemed a bit too much to do in the short amount of time I hade left, but I could perhaps have looked more into the parameters on the assembly and performed trimming of the PacBio reads myself rather than letting Canu do it.
+
+## Transcriptome Assembly
+As mentioned in the Methods, this was done using RNA-seq data from different tissues of the plant and doing a genome guided assembly using TopHat for alignment and Trinity for the actual assembly. Prior to the assembly I trimmed a pair of reads and the results can be seen in Figure 4. 
+![](https://github.com/stenerlow/Genome-Analysis/blob/master/images/before_and_after_trimming.png)
+_Figure 4 - At the top is an example of a read before trimming. Below is after trimming._
+As one can see, the reads were already looking rather good before trimming as I also compared it to the ones that already had been trimmed, and it looked very similar. But I still figured that I wanted to try and see how good my reads could get by playing around with the thresholds. In order for the trimming to take affect on the already good reads I had to set the threshold very high, and this just caused the reads to decrease a lot in size, so I just settled with the initial trimming I had done, and the result is what you see at the bottom in figure 4. 
+
+For the Transcriptome assembly, I started out with using all the RNA reads. This never worked for me as I ran out of disc space when using Trinity. After clarification from the TA:s I used only one read file from each tissue which made the assembly succeed. If I had the oppotunity in terms of disc space to use all RNA reads, I probably would have done so anyway, as it probably would have created a more accurate assembly. For the assembly I used a genome guided approach, and I think there are both pros and cons with this. The advantages are that we can greatly reduce the assembly time using genome guided approach, as the alternative is making a de novo transcriptome assembly. The purpose of the assembly also isn't to find splice variants in the transcriptome, but rahter to annotate my assembly, so I do believe that choosing genome guided was the right approach. The major downside of using the genome guided approach is that any errors that occur in the genome assembly will be propagated to the transcriptome assembly. Seeing it as the genome assembly I had was a lot larger than the reference's, de novo assembly could have been an option after all (but wasn't made). The assembly was evaluated with transrate (Figure 5).
+![](https://github.com/stenerlow/Genome-Analysis/blob/master/images/transrate_output.PNG)
+_Figure 5 - Output statistics after running Transrate on the transcriptome assembly._
+
+# References
+[1] Kubis, S. ”Repetitive DNA Elements as a Major Component of Plant Genomes”. Annals of Botany 82 (december 1998): 45–55. https://doi.org/10.1006/anbo.1998.0779.
+
+

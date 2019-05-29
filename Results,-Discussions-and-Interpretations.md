@@ -1,3 +1,4 @@
+This a page where I summarize my results and lead a discussion around the parts of my work I found relevant. In the discussion I also bring up some interpretations of the results I produced. 
 ## Genome Assembly
 
 Initially, the assembly seemed to have worked out well. No errors were produced and I received the expected output from both Canu and Pilon. Although using the online web tool for Quast, the follwing result (Figure 1) was obatined. 

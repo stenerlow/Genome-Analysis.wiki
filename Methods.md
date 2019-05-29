@@ -2,7 +2,7 @@
 
 Here are the steps taken in order to complete the analyses documented. Figure 1 displays a rough outline of the pipline. For a more detailed description of the work, decisions taken and encountered problems, please see the Work Log page.
 
-![](https://github.com/stenerlow/Genome-Analysis/blob/master/pipeline.png)
+![](https://github.com/stenerlow/Genome-Analysis/blob/master/images/pipeline.png)
 _Figure 1 - Rough outline of the pipeline used to perfrom a whole genome assembly of Durian._ 
 
 # Methods

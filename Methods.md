@@ -23,7 +23,7 @@ Steps taken and softwares used are described below, accompanied with complicatio
 
 * All but one of the RNA-seq reads that had been provided had already been trimmed. The quality of this was assessed before trimming with FastQC: `fastqc -o ~/genome_analyses/analyses/05_fastqc/ SRR6040095_scaffold_10.1.fastq.gz SRR6040095_scaffold_10.2.fastq.gz`
 * The reads were trimmed with Trimmomatic using `java -jar /sw/apps/bioinfo/trimmomatic/0.36/rackham/trimmomatic-0.36.jar PE -threads 2 -trimlog trimmomatic_log /home/osst6659/genome_analyses/data/raw_data/transcriptome/untrimmed/SRR6040095_scaffold_10.1.fastq.gz /home/osst6659/genome_analyses/data/raw_data/transcriptome/untrimmed/SRR6040095_scaffo ld_10.2.fastq.gz -baseout SR6040095_scaffold_10_trimmed LEADING:3 TRAILING:3`. Different thresholds on leading and trailing was tested. For this the script `trimmomatic.sh` was used. 
-* The quality was assessed again after trimming using FastQC like it had been done before trimming. 
+* The quality was assessed again after trimming using FastQC like it had been done before trimming. `fastqc_after_trim.sh` was used. 
 
 ## Transcriptome assembly and evaluation
 

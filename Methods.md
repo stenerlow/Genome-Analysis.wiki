@@ -61,7 +61,7 @@ No errors were encountered, so no measures to remove errors were necessary. The 
 1. `perl randomSplit.pl augustus.gbk 100`
 2. `etraining --species=arabidopsis augustus.gbk.train`. The species arabidopsis was used as it is closely related to Durian
 3. `augustus --species=arabidopsis augustus.gbk.test | tee first_training.out`
-4. `optimize_augustus.pl --species=arabidopsis augustus.gbk.train `. This caused issues with write persmissions, which were solved by copying Augustus config file, changing permissions to the arabidopsis species directory and running the command with the flag --AUGUSTUS_CONFIG_PATH="path_to_the_copied_config_directory"
+4. `optimize_augustus.pl --species=arabidopsis augustus.gbk.train ` was run with the batch script `augustus_optimize.sh`. This caused issues with write persmissions, which were solved by copying Augustus config file, changing permissions to the arabidopsis species directory and running the command with the flag --AUGUSTUS_CONFIG_PATH="path_to_the_copied_config_directory"
 5. `etraining --species=arabidopsis augustus.gbk.train`
 6. augustus --species=arabidopsis augustus.gbk.test | tee second_training.out
 * In the `maker_opts.ctl` file, the line `augustus_species` was changed to arabidopsis and the line `keep_preds` changed from 0 to 1
